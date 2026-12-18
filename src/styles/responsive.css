@@ -1,0 +1,54 @@
+/* Responsive Layout & Touch Device Refinements */
+
+/* Horizontal Portfolio Swipe Rail on Mobile & Tablet (< 1024px) */
+.work-horizontal-mobile {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-inline: var(--container-pad);
+  padding-bottom: 1.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-burgundy) transparent;
+}
+
+.work-horizontal-mobile > article {
+  scroll-snap-align: start;
+  flex: 0 0 84vw;
+  max-width: 440px;
+}
+
+@media (min-width: 640px) {
+  .work-horizontal-mobile > article {
+    flex: 0 0 68vw;
+    max-width: 520px;
+  }
+}
+
+/* WhatsApp safe area spacing on mobile */
+.whatsapp-fab {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: var(--z-whatsapp);
+}
+
+@media (min-width: 768px) {
+  .whatsapp-fab {
+    right: 2rem;
+    bottom: 2rem;
+  }
+}
+
+/* Prevent oversized hero display headings from clipping on narrow 360px screens */
+@media (max-width: 420px) {
+  .heading-hero {
+    font-size: clamp(2.35rem, 11vw, 3rem);
+    line-height: 0.98;
+  }
+
+  .heading-section {
+    font-size: clamp(2rem, 9.5vw, 2.75rem);
+  }
+}

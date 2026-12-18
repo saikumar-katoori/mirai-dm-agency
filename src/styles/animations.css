@@ -1,0 +1,99 @@
+/* Mask & Clip-Path Reveal Utilities */
+.reveal-clip {
+  clip-path: inset(0 0 0 0);
+  will-change: clip-path, transform;
+}
+
+.reveal-line-wrap {
+  overflow: hidden;
+  display: block;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.reveal-line {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Subtle Ambient Float for Hero Artwork */
+@keyframes miraiSubtleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.hero-float-subtle {
+  animation: miraiSubtleFloat 7s ease-in-out infinite;
+}
+
+/* Editorial underline hover for text links */
+.link-editorial {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.link-editorial::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-burgundy-accent);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--duration-base) var(--ease-editorial);
+}
+
+.link-editorial:hover::after,
+.link-editorial:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Loader Monogram Animation */
+@keyframes miraiPulseRule {
+  0% {
+    transform: scaleX(0.15);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(0.25);
+    opacity: 0.45;
+  }
+}
+
+.loader-rule-anim {
+  animation: miraiPulseRule 1.2s var(--ease-editorial) infinite;
+  transform-origin: left center;
+}
+
+/* Route transition wrapper */
+.page-transition-shell {
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .loader-rule-anim {
+    animation: none;
+  }
+}
